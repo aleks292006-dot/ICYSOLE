@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ICYSOLE — кроссовки из США</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/core_ui.js" defer></script>
+  <script src="/catalog_ui.js" defer></script>
+  <script src="/sourcing_ui.js" defer></script>
+  <script src="/orders_ui.js" defer></script>
+  <script src="/admin_ui.js" defer></script>
+  <script src="/ui.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <nav class="wrap nav" aria-label="Основная навигация">
+      <a class="logo" id="nav-logo" href="#catalog">ICY<span>SOLE</span></a>
+      <div class="nav-links">
+        <a class="store-nav" href="#catalog">Каталог</a>
+        <a class="store-nav" href="#sourcing">Привезти из США</a>
+        <a href="#admin-summary" class="admin-nav" hidden>Сводка</a>
+        <a href="#manage-orders" class="staff" hidden>Заказы</a>
+        <a href="#staff-sourcing" class="staff" hidden>Заявки из США</a>
+        <a href="#data" class="admin-nav" hidden>Товары и склад</a>
+        <a href="#reports" class="staff" hidden>Отчёты</a>
+        <a href="#admin-journal" class="admin-nav" hidden>Журнал действий</a>
+      </div>
+      <div class="nav-actions">
+        <a href="#account" id="nav-account">Войти</a>
+        <a href="#cart" id="nav-cart" hidden>Корзина · 0</a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section id="catalog" class="page">
+      <div class="hero storefront">
+        <p class="hero-tag">Склад в Москве · Закупка в США</p>
+        <h1>Кроссовки<br>из Америки</h1>
+        <p>Выбирай пару в наличии в Москве. Если нужная модель или размер есть на Nike США, привезём под заказ.</p>
+        <a class="button hero-button" href="#sourcing">Запросить пару</a>
+      </div>
+      <div class="catalog-intro">
+        <h2>Каталог кроссовок</h2>
+        <div class="brand-chips" aria-label="Фильтр по бренду">
+          <button type="button" class="chip" data-brand="Nike" aria-pressed="false">Nike</button>
+          <button type="button" class="chip" data-brand="adidas" aria-pressed="false">adidas</button>
+          <button type="button" class="chip" data-brand="PUMA" aria-pressed="false">PUMA</button>
+          <button type="button" class="chip" data-brand="Jordan" aria-pressed="false">Jordan</button>
+        </div>
+      </div>
+      <div class="audience-tabs" role="group" aria-label="Раздел каталога">
+        <button type="button" class="chip" data-audience="" aria-pressed="true">Все модели</button>
+        <button type="button" class="chip" data-audience="men" aria-pressed="false">Мужские</button>
+        <button type="button" class="chip" data-audience="women" aria-pressed="false">Женские</button>
+      </div>
+      <form id="search" class="search">
+        <label class="sr" for="query">Поиск по каталогу</label>
+        <input id="query" type="search" list="suggestions" placeholder="Модель или бренд, например Air Max" autocomplete="off">
+        <datalist id="suggestions"></datalist>
+        <button>Найти</button>
+      </form>
+      <div class="catalog-layout">
+        <aside class="panel filters">
+          <form id="filters">
+            <div class="row"><h2>Фильтры</h2><button type="reset" class="plain">Сбросить</button></div>
+            <div id="categories"></div>
+            <fieldset><legend>Цена, ₽</legend><div class="prices">
+              <input type="text" inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" maxlength="11" name="min" placeholder="От" aria-label="Цена от">
+              <input type="text" inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" maxlength="11" name="max" placeholder="До" aria-label="Цена до">
+            </div></fieldset>
+            <fieldset><legend>Наличие</legend>
+              <label><input type="checkbox" name="availability" value="stock"> В наличии в Москве</label>
+              <label><input type="checkbox" name="availability" value="preorder"> Под заказ с Nike США</label>
+              <label><input type="checkbox" name="availability" value="new"> Новинки</label>
+            </fieldset>
+            <div id="facets"></div>
+            <details id="extra-filters" class="batch-tools">
+              <summary>Ещё фильтры</summary>
+              <div id="color-facet"></div>
+            </details>
+            <button>Применить</button>
+          </form>
+        </aside>
+        <div>
+          <div class="row result-bar"><p id="product-count" aria-live="polite"></p>
+            <label class="sort">Сортировка
+              <select id="sort">
+                <option value="relevance">По релевантности</option><option value="cheap">Сначала дешевле</option>
+                <option value="expensive">Сначала дороже</option><option value="popular">Популярные</option>
+                <option value="new">Новинки</option>
+              </select>
+            </label>
+          </div>
+          <div id="products" class="cards"></div>
+        </div>
+      </div>
+    </section>
+    <section id="product-page" class="page" hidden>
+      <p class="product-back"><a href="#catalog">В каталог</a></p>
+      <div id="product-detail"></div>
+    </section>
+    <section id="sourcing" class="page" hidden>
+      <div class="hero"><h1>Привезём пару из США</h1><p>Привозим только кроссовки, которые есть в нужном размере на Nike США. Проверим наличие и согласуем стоимость до оплаты.</p></div>
+      <div class="data-grid">
+        <article class="panel padded sourcing-info">
+          <h2>Условия привоза</h2>
+          <dl>
+            <dt>Срок</dt><dd>Ориентир — 2–4 недели после выкупа.</dd>
+            <dt>Оплата</dt><dd>100% предоплата после согласования пары и полной стоимости.</dd>
+            <dt>Где выкупаем</dt><dd>На официальном сайте Nike США, включая модели Jordan из его каталога.</dd>
+            <dt>Получение</dt><dd>Доставка по России. Самовывоз не предусмотрен.</dd>
+          </dl>
+        </article>
+        <article class="panel padded">
+          <h2>Заявка на пару</h2>
+          <form id="sourcing-form" class="form-stack">
+            <label>Бренд и модель<input name="model" required maxlength="160" placeholder="Например, Nike Air Max 90"></label>
+            <label>Размер EU<input name="size" required maxlength="20" placeholder="Например, 42 или 42,5"></label>
+            <div class="source-picker">
+              <label for="nike-reference">Ссылка на товар с Nike США</label>
+              <div class="sample-links">
+                <a href="https://www.nike.com/w/shoes-y7ok" target="_blank" rel="noopener noreferrer">Каталог Nike США</a>
+              </div>
+              <p class="muted" id="nike-reference-help">Открой карточку пары, проверь размер и скопируй адрес страницы из браузера.</p>
+              <input id="nike-reference" name="reference" type="url" aria-describedby="nike-reference-help nike-reference-error" required maxlength="500" placeholder="https://www.nike.com/t/…">
+              <p id="nike-reference-error" class="field-error" hidden></p>
+            </div>
+            <label>Почта или Telegram<input name="contact" required maxlength="120" aria-describedby="sourcing-contact-error" placeholder="you@example.com или @username"></label>
+            <p id="sourcing-contact-error" class="field-error" hidden></p>
+            <label>Комментарий<textarea name="notes" maxlength="700" rows="3" placeholder="Цвет, бюджет или артикул пары"></textarea></label>
+            <button>Отправить заявку</button>
+          </form>
+          <div id="sourcing-result" role="status" hidden></div>
+          <p id="sourcing-status-link" class="sample-links" hidden><a>Проверить статус заявки</a></p>
+        </article>
+      </div>
+    </section>
+    <section id="sourcing-status" class="page" hidden>
+      <div class="hero"><h1>Статус заявки</h1></div>
+      <article class="panel padded"><div id="sourcing-status-content" aria-live="polite"></div>
+        <p class="sample-links"><a href="#sourcing">Вернуться к заявкам</a></p>
+      </article>
+    </section>
+    <section id="account" class="page" hidden>
+      <div class="hero"><h1 id="account-title">Вход</h1></div>
+      <div class="panel padded auth-panel" id="guest">
+        <form id="credentials" class="form-stack">
+          <label>Электронная почта<input name="email" type="email" required maxlength="120" autocomplete="username"></label>
+          <div class="auth-password">
+            <label for="login-password">Пароль</label>
+            <div class="password-field">
+              <input id="login-password" name="password" type="password" minlength="8" maxlength="128" required autocomplete="current-password">
+              <button type="button" class="password-toggle" aria-controls="login-password" aria-label="Показать пароль" title="Показать пароль"><span class="eye-icon" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <p id="login-error" class="field-error" role="alert" hidden></p>
+          <button type="submit">Войти</button>
+        </form>
+        <p class="auth-switch"><a href="#forgot-password">Забыли пароль?</a></p>
+        <p class="auth-switch">Ещё нет аккаунта? <a href="#register">Зарегистрироваться</a></p>
+      </div>
+      <div id="member" class="panel padded" hidden>
+        <div class="row profile-controls">
+          <form id="profile-name-form" class="toolbar">
+            <label>Имя<input name="name" required maxlength="80" autocomplete="given-name"></label>
+            <button type="submit" class="secondary">Сохранить имя</button>
+          </form>
+          <button type="button" id="logout" class="secondary">Выйти</button>
+        </div>
+        <div id="own-orders">
+          <h2>Мои заказы</h2><div id="orders"></div>
+        </div>
+      </div>
+    </section>
+    <section id="register" class="page" hidden>
+      <div class="hero"><h1>Регистрация</h1><p>Сохранишь историю заказов, а телефон и город будут подставляться при оформлении.</p></div>
+      <div class="panel padded auth-panel">
+        <form id="register-form" class="form-stack">
+          <label>Имя<input name="name" required maxlength="80" autocomplete="given-name"></label>
+          <label>Электронная почта<input name="email" type="email" required maxlength="120" autocomplete="username"></label>
+          <div class="auth-password">
+            <label for="register-password">Пароль</label>
+            <div class="password-field">
+              <input id="register-password" name="password" type="password" minlength="8" maxlength="128" required autocomplete="new-password" aria-describedby="password-hint">
+              <button type="button" class="password-toggle" aria-controls="register-password" aria-label="Показать пароль" title="Показать пароль"><span class="eye-icon" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <p id="password-hint" class="muted auth-hint">Минимум 8 символов.</p>
+          <label>Телефон<input name="phone" type="tel" required maxlength="32" autocomplete="tel" placeholder="+7 900 000-00-00" aria-describedby="register-phone-error"></label>
+          <p id="register-phone-error" class="field-error" hidden></p>
+          <label>Город<input name="city" required maxlength="100" autocomplete="address-level2"></label>
+          <p id="register-error" class="field-error" role="alert" hidden></p>
+          <button type="submit">Создать аккаунт</button>
+        </form>
+        <p class="auth-switch">Уже есть аккаунт? <a href="#account">Войти</a></p>
+      </div>
+    </section>
+    <section id="forgot-password" class="page" hidden>
+      <div class="hero"><h1>Восстановление пароля</h1></div>
+      <div class="panel padded auth-panel">
+        <form id="password-request" class="form-stack">
+          <label>Электронная почта аккаунта<input name="email" type="email" maxlength="120" required autocomplete="username"></label>
+          <p class="muted">Ссылка сохраняется в папку восстановления рядом с базой магазина.</p>
+          <p id="password-request-message" class="auth-feedback" role="status" hidden></p>
+          <button type="submit">Запросить ссылку</button>
+        </form>
+        <p class="auth-switch"><a href="#account">Вернуться ко входу</a></p>
+      </div>
+    </section>
+    <section id="reset-password" class="page" hidden>
+      <div class="hero"><h1>Новый пароль</h1></div>
+      <div class="panel padded auth-panel">
+        <form id="password-confirm" class="form-stack">
+          <div class="auth-password">
+            <label for="new-password">Новый пароль</label>
+            <div class="password-field">
+              <input id="new-password" name="password" type="password" minlength="8" maxlength="128" required autocomplete="new-password" aria-describedby="reset-hint">
+              <button type="button" class="password-toggle" aria-controls="new-password" aria-label="Показать пароль" title="Показать пароль"><span class="eye-icon" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <p id="reset-hint" class="muted auth-hint">Минимум 8 символов.</p>
+          <p id="password-confirm-message" class="auth-feedback" role="status" hidden></p>
+          <button type="submit">Сохранить пароль</button>
+        </form>
+        <p class="auth-switch"><a href="#forgot-password">Запросить новую ссылку</a></p>
+      </div>
+    </section>
+    <section id="cart" class="page" hidden>
+      <div class="hero"><h1>Корзина</h1></div>
+      <div class="panel padded">
+        <div id="cart-items"></div>
+        <div class="row" id="checkout-row" hidden><strong id="cart-total"></strong><a class="button" href="#checkout">К оформлению</a></div>
+      </div>
+    </section>
+    <section id="checkout" class="page" hidden>
+      <div class="hero"><h1>Оформление заказа</h1><p>Укажи получателя и выбери способ доставки.</p></div>
+      <div id="checkout-account" class="panel padded checkout-account">
+        <p><strong>Можно оформить без аккаунта.</strong> Чтобы сохранить заказ в истории, <a href="#account" id="checkout-sign-in">войди или создай аккаунт</a>.</p>
+      </div>
+      <form id="checkout-form" class="checkout-layout">
+        <div class="checkout-steps">
+          <article class="panel padded">
+            <h2>Получатель</h2>
+            <div class="form-stack">
+              <label>Имя получателя<input name="recipient" required maxlength="120" autocomplete="name"></label>
+              <label>Телефон<input name="phone" type="tel" required maxlength="32" autocomplete="tel" placeholder="+7 900 000-00-00" aria-describedby="phone-error"></label>
+              <p id="phone-error" class="field-error" hidden></p>
+            </div>
+          </article>
+          <article class="panel padded">
+            <h2>Доставка</h2>
+            <div class="form-stack">
+              <label>Город<input name="city" required maxlength="100" autocomplete="address-level2"></label>
+              <fieldset id="delivery-options"><legend>Способ доставки</legend></fieldset>
+              <label><span id="destination-label">Адрес доставки</span><input name="destination" required maxlength="240"></label>
+            </div>
+          </article>
+          <article class="panel padded">
+            <h2>Оплата</h2>
+            <input type="hidden" name="payment" value="sbp">
+            <p>Система быстрых платежей (СБП)</p>
+            <p class="muted">Ссылка на оплату появится после создания заказа.</p>
+          </article>
+        </div>
+        <aside class="panel padded order-summary">
+          <h2>Твой заказ</h2>
+          <div id="checkout-summary" aria-live="polite"></div>
+          <button id="checkout-submit" type="submit" disabled>Создать заказ</button>
+          <a href="#cart">Вернуться в корзину</a>
+        </aside>
+      </form>
+    </section>
+    <section id="order" class="page" hidden>
+      <article class="panel confirmation">
+        <h1 id="order-title">Заказ создан</h1>
+        <p id="order-status"></p>
+        <section id="buyer-tracking" class="buyer-tracking" aria-labelledby="buyer-tracking-title" hidden>
+          <h2 id="buyer-tracking-title">Отслеживание доставки</h2>
+          <dl class="order-delivery-details">
+            <dt>Служба доставки</dt><dd id="buyer-carrier"></dd>
+            <dt>Трек-номер</dt><dd id="buyer-tracking-number"></dd>
+          </dl>
+        </section>
+        <p id="order-account-note" class="muted">Статус заказа можно проверить в <a href="#account">личном кабинете</a>.</p>
+        <p id="order-countdown" class="payment-countdown" hidden>До конца оплаты <strong></strong></p>
+        <a class="button" id="payment-link" hidden>Оплатить через СБП</a>
+        <button class="secondary" type="button" id="cancel-order" hidden>Отменить заказ</button>
+        <a class="button secondary" id="continue-shopping" href="#catalog">Продолжить покупки</a>
+      </article>
+    </section>
+    <section id="pay" class="page" hidden>
+      <article class="panel confirmation">
+        <h1>Оплата через СБП</h1>
+        <p id="payment-summary"></p>
+        <p id="pay-countdown" class="payment-countdown" hidden>До конца оплаты <strong></strong></p>
+        <p class="muted">Деньги не списываются.</p>
+        <button type="button" id="demo-payment">Подтвердить оплату</button>
+        <a id="return-to-order">Вернуться к заказу</a>
+      </article>
+    </section>
+    <section id="order-unavailable" class="page" hidden>
+      <article class="panel confirmation">
+        <h1 id="unavailable-title">Заказ недоступен</h1>
+        <p id="unavailable-details"></p>
+        <a class="button" href="#catalog">В каталог</a>
+      </article>
+    </section>
+    <section id="manage-orders" class="page" hidden>
+      <div class="hero"><h1>Заказы</h1></div>
+      <div class="panel padded">
+        <div id="order-queues" class="order-queues" role="group" aria-label="Очередь заказов" hidden>
+          <button class="chip" type="button" data-queue="в обработке" aria-pressed="true">К сборке <span>0</span></button>
+          <button class="chip" type="button" data-queue="в доставке" aria-pressed="false">В доставке <span>0</span></button>
+          <button class="chip" type="button" data-queue="новый" aria-pressed="false">Ожидают оплаты <span>0</span></button>
+          <button class="chip" type="button" data-queue="" aria-pressed="false">Все <span>0</span></button>
+        </div>
+        <form id="managed-filter" class="toolbar">
+          <label><span id="managed-search-label">Номер заказа</span><input name="query" type="search" inputmode="tel" maxlength="32"></label>
+          <label id="manager-status-filter">Статус<select name="status"><option value="">Все статусы</option></select></label>
+          <button class="secondary" type="submit">Обновить</button>
+        </form>
+        <div id="managed-rows" aria-live="polite"></div>
+      </div>
+    </section>
+    <section id="manage-order" class="page" hidden>
+      <div class="hero"><h1 id="manage-order-title">Заказ</h1><p id="manage-order-status"></p></div>
+      <a class="button secondary" href="#manage-orders">К списку заказов</a>
+      <p id="manage-order-message" role="status" hidden></p>
+      <div id="manage-order-details" class="managed-order-layout" hidden>
+        <article class="panel padded">
+          <h2>Состав заказа</h2>
+          <div id="manage-order-items"></div>
+          <p id="manage-order-total"></p>
+        </article>
+        <article class="panel padded">
+          <h2>Получатель и доставка</h2>
+          <dl id="manage-order-delivery" class="order-delivery-details"></dl>
+          <form id="order-tracking-form" class="form-stack order-action" hidden>
+            <div class="order-tracking-fields">
+              <label>Служба доставки<input name="carrier" maxlength="80"></label>
+              <label>Трек-номер<input name="tracking_number" maxlength="64" spellcheck="false"></label>
+            </div>
+            <p id="order-tracking-hint" class="muted">Если трек-номер пока неизвестен, его можно добавить позже.</p>
+            <button type="submit">Передать в доставку</button>
+          </form>
+          <button type="button" id="advance-order" class="order-action" hidden>Отметить доставленным</button>
+        </article>
+        <details id="order-correction" class="panel padded" hidden>
+          <summary>Исправить статус</summary>
+          <form id="order-correction-form" class="form-stack order-action">
+            <label>Новый статус<select name="status" required></select></label>
+            <label>Причина исправления<textarea name="reason" rows="3" minlength="3" maxlength="500" required></textarea></label>
+            <button type="submit">Сохранить исправление</button>
+          </form>
+        </details>
+        <article id="order-history" class="panel padded" hidden>
+          <h2>История действий</h2>
+          <div id="order-history-entries"></div>
+        </article>
+      </div>
+    </section>
+    <section id="admin-summary" class="page" hidden>
+      <div class="hero"><h1>Сводка</h1></div>
+      <div id="summary-content" aria-live="polite"></div>
+    </section>
+    <section id="admin-journal" class="page" hidden>
+      <div class="hero"><h1>Журнал действий</h1></div>
+      <form id="journal-filter" class="panel padded toolbar">
+        <label>Сотрудник<input name="actor" type="search" maxlength="120" placeholder="Имя или почта"></label>
+        <label>Начало периода<input name="from" type="date"></label>
+        <label>Конец периода<input name="to" type="date"></label>
+        <label>Раздел<select name="kind"><option value="">Все разделы</option><option value="order">Заказы</option><option value="sourcing">Заявки из США</option></select></label>
+        <button type="submit">Показать</button>
+      </form>
+      <div class="panel padded journal-results">
+        <div id="journal-content" aria-live="polite"></div>
+        <div class="toolbar journal-pages" id="journal-pages" hidden>
+          <button type="button" class="secondary" id="journal-previous">Назад</button>
+          <span id="journal-page"></span>
+          <button type="button" class="secondary" id="journal-next">Далее</button>
+        </div>
+      </div>
+    </section>
+    <section id="reports" class="page" hidden>
+      <div class="hero"><h1>Отчёты магазина</h1><p>Продажи, заказы, склад и клиенты</p></div>
+      <form id="period" class="panel padded toolbar">
+        <label>Начало периода<input type="date" name="start" required></label>
+        <label>Конец периода<input type="date" name="end" required></label>
+        <label>Группировка<select name="period"><option value="day">По дням</option><option value="month">По месяцам</option></select></label>
+        <button>Показать</button>
+      </form>
+      <div id="report-content" class="report-grid" aria-live="polite"></div>
+    </section>
+    <section id="data" class="page" hidden>
+      <div class="hero"><h1>Товары и склад</h1></div>
+      <div id="inventory-tools" hidden>
+        <div class="data-grid">
+          <article class="panel padded">
+            <h2>Пополнить остаток</h2>
+            <form id="inventory-receive" class="form-stack">
+              <label>Поиск по модели, бренду или размеру<input id="inventory-search" type="search" placeholder="Например, Air Max 42"></label>
+              <label>Позиция<select name="id" required><option value="">Выберите пару и размер</option></select></label>
+              <label>Сколько пар поступило<input name="quantity" type="number" min="1" max="1000000" step="1" required></label>
+              <button type="submit">Добавить к остатку</button>
+              <p id="inventory-receive-status" role="status" hidden></p>
+            </form>
+          </article>
+          <article class="panel padded">
+            <h2>Новая позиция</h2>
+            <form id="inventory-create" class="form-stack">
+              <label>Модель<input name="name" required maxlength="120"></label>
+              <div class="inventory-fields">
+                <label>Бренд<input name="brand" required maxlength="60"></label>
+                <label>Расцветка<input name="color" required maxlength="60"></label>
+                <label>Размер EU<input name="size" required inputmode="decimal" maxlength="5" placeholder="42,5"></label>
+                <label>Категория<select name="category" required></select></label>
+                <label>Раздел<select name="audience"><option value="unisex">Унисекс</option><option value="men">Мужские</option><option value="women">Женские</option></select></label>
+                <label>Цена, ₽<input name="price" required inputmode="decimal"></label>
+                <label>Начальный остаток<input name="stock" required type="number" min="0" max="1000000" step="1" value="0"></label>
+              </div>
+              <label>Описание<textarea name="description" maxlength="2000" rows="2"></textarea></label>
+              <label>Фото JPG, PNG или WebP до 1,4 МБ<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+              <label class="inventory-publish"><input name="active" type="checkbox" checked> Показывать в каталоге</label>
+              <button type="submit">Добавить позицию</button>
+              <p id="inventory-create-status" role="status" hidden></p>
+            </form>
+          </article>
+        </div>
+      </div>
+        <details id="batch-tools" class="panel padded batch-tools" hidden>
+          <summary id="batch-title">Пакетный импорт и экспорт</summary>
+          <div class="data-grid">
+        <article class="panel padded" id="import-box">
+          <h2>Импорт товаров</h2>
+          <form id="upload" class="form-stack">
+            <p class="muted">Остаток из файла применяется только к новым позициям. Для существующих используй «Пополнить остаток».</p>
+            <label>Формат<select name="format"><option value="csv">CSV</option><option value="json">JSON</option></select></label>
+            <label>Файл товаров<input type="file" name="file" accept=".csv,.json" required></label>
+            <button>Импортировать</button>
+          </form>
+          <div class="sample-links"><a href="/examples/products-valid.csv" download>Корректный пример CSV</a><a href="/examples/products-errors.csv" download>Пример с ошибками</a></div>
+        </article>
+        <article class="panel padded"><h2>Экспорт товаров</h2><p>Выгрузка всех товаров, включая скрытые.</p>
+          <div class="row actions"><a class="button" href="/api/export?format=csv">Скачать CSV</a><a class="button secondary" href="/api/export?format=json">Скачать JSON</a></div>
+        </article>
+          </div>
+          <div id="import-result" class="panel padded" aria-live="polite" hidden></div>
+        </details>
+    </section>
+    <section id="staff-sourcing" class="page" hidden>
+      <div class="hero"><h1>Заявки из США</h1></div>
+      <article class="panel padded" id="sourcing-inbox">
+        <div class="sourcing-inbox-actions"><button class="secondary" id="refresh-sourcing">Обновить</button></div>
+        <div id="sourcing-rows"></div>
+        <dialog id="sourcing-edit-dialog" aria-labelledby="sourcing-edit-title">
+          <h2 id="sourcing-edit-title">Редактировать заявку</h2>
+          <form id="sourcing-edit-form" class="form-stack">
+            <label>Бренд и модель<input name="model" required maxlength="160" autofocus></label>
+            <label>Размер EU<input name="size" required maxlength="20"></label>
+            <label>Карточка Nike США<input name="reference" type="url" required maxlength="500"></label>
+            <label>Почта или Telegram<input name="contact" required maxlength="120"></label>
+            <label>Комментарий<textarea name="notes" maxlength="700" rows="2"></textarea></label>
+            <label>Согласованная цена, ₽<input name="quote" required inputmode="decimal" maxlength="16"></label>
+            <label>Срок доставки<input name="estimate" required maxlength="100"></label>
+            <p id="sourcing-edit-error" class="field-error" role="alert" hidden></p>
+            <div class="toolbar">
+              <button type="submit">Сохранить</button>
+              <button type="button" class="secondary" id="sourcing-edit-cancel">Отмена</button>
+            </div>
+          </form>
+        </dialog>
+        <dialog id="sourcing-history-dialog" aria-labelledby="sourcing-history-title">
+          <div class="row">
+            <h2 id="sourcing-history-title">История изменений</h2>
+            <form method="dialog"><button type="submit" class="secondary" autofocus>Закрыть</button></form>
+          </div>
+          <div id="sourcing-history-content" aria-live="polite"></div>
+        </dialog>
+      </article>
+    </section>
+    <p id="notice" class="notice" role="status" hidden></p>
+  </main>
+  <dialog id="product-photo-dialog" aria-labelledby="photo-title">
+    <div class="row photo-dialog-header">
+      <h2 id="photo-title"></h2>
+      <form method="dialog"><button class="secondary" aria-label="Закрыть фотографию">Закрыть</button></form>
+    </div>
+    <img id="enlarged-photo" alt="">
+  </dialog>
+</body>
+</html>
